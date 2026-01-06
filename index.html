@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Очень странные дела…</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #1b0033, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+.noise {
+    position: fixed;
+    inset: 0;
+    background: url("https://i.imgur.com/8KQ7K0G.png");
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.card {
+    background: rgba(0,0,0,0.7);
+    border: 2px solid #ff003c;
+    box-shadow: 0 0 25px #ff003c, inset 0 0 25px #ff003c;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 420px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+h1 {
+    font-family: 'Rubik Glitch', cursive;
+    color: #ff003c;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px red;
+    animation: glitch 2s infinite;
+}
+
+@keyframes glitch {
+    0% { text-shadow: 2px 2px red, -2px -2px cyan; }
+    50% { text-shadow: -2px -2px red, 2px 2px cyan; }
+    100% { text-shadow: 2px 2px red, -2px -2px cyan; }
+}
+
+#text {
+    font-size: 20px;
+    min-height: 90px;
+    margin-top: 20px;
+    opacity: 0;
+    transition: 0.7s;
+}
+
+#hint {
+    color: #aaa;
+    font-size: 15px;
+    margin-top: 10px;
+    animation: blink 1.5s infinite alternate;
+}
+
+@keyframes blink {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    background: transparent;
+    border: 2px solid #00f7ff;
+    color: #00f7ff;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #00f7ff;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00f7ff;
+    color: black;
+    box-shadow: 0 0 30px #00f7ff;
+}
+
+.lights {
+    margin-top: 20px;
+    font-size: 26px;
+    letter-spacing: 8px;
+    color: #ffea00;
+    text-shadow: 0 0 15px yellow;
+    animation: blink 1.2s infinite alternate;
+}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<div class="card">
+    <h1>ОЧЕНЬ СТРАННЫЕ ДЕЛА</h1>
+
+    <p id="text"></p>
+
+    <div id="hint">В этом месте спрятано много странных сообщений…</div>
+    <div class="lights">💡 💡 💡 💡 💡</div>
+
+    <button onclick="start()">Связаться…</button>
+</div>
+
+<script>
+const texts = [
+ "Кажется… в этом мире есть кто-то особенный.",
+ "Когда ты появляешься — реальность начинает глючить.",
+ "Ты как портал в другое измерение… но очень красивое.",
+ "Даже если бы я попал в Изнанку — я бы искал только тебя.",
+ "Очень странные дела… почему мне так приятно о тебе думать?",
+ "Похоже, ты и есть моё самое странное и лучшее событие.",
+ "Может… сходим куда-нибудь и проверим эту теорию?"
+];
+
+let i = 0;
+let started = false;
+
+function start() {
+    if (!started) {
+        document.getElementById("hint").style.display = "none";
+        document.getElementById("text").style.opacity = 1;
+        started = true;
+    }
+
+    const textEl = document.getElementById("text");
+    textEl.style.opacity = 0;
+
+    setTimeout(() => {
+        textEl.innerText = texts[i];
+        textEl.style.opacity = 1;
+        i = (i + 1) % texts.length;
+    }, 400);
+}
+</script>
+
+</body>
+</html>
